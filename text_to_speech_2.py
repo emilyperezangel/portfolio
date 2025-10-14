@@ -1,0 +1,33 @@
+'''The idea behind this project is to extract an article from 
+a website and convert it into a playable audio file in mp3 format.'''
+
+import newspaper
+from gtts import gTTS
+
+
+# Function that extracts the text of an article from a URL
+def extract_text_from_url(url):
+    
+    # Fetch the HTML content
+    try:
+        article = newspaper.Article(url)
+        article.download()
+        article.parse()
+    except:
+        print('Error opening the webpage') # Exception for other errors
+        
+    text = article.text
+    return text
+
+# Function to convert a text file to a mp3 file
+def convert_text_to_mp3(text, mp3_file):
+    
+    text_to_voice = gTTS(text=text)
+    text_to_voice.save(mp3_file)
+    return mp3_file
+
+# Use of function extract_text_from_url
+text = extract_text_from_url('https://foodtank.com/news/2025/09/all-hands-on-deck-for-our-planet-scaling-regenerative-agriculture-with-collaboration/')
+
+# Use of function convert_text_to_mp3
+voice_text = convert_text_to_mp3(text, 'article.mp3')
